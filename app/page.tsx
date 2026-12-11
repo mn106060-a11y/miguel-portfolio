@@ -4,8 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  Github,
-  Linkedin,
+  Code2,
+  Briefcase,
   Mail,
   Check,
   X,
@@ -165,7 +165,6 @@ const SKILLS = [
   { name: "Vercel", tier: "LEGENDARY" },
 ];
 
-// Destiny Traveler + Ghost built out of HTML & React code tokens
 const TRAVELER_CODE_LINES = [
   "           <html lang='en'>           ",
   "       <head><title>GUARDIAN</title>    ",
@@ -200,7 +199,6 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-[#06080d] text-slate-100 selection:bg-amber-400/30 selection:text-amber-200 overflow-x-hidden">
-      {/* Subtle Destiny Starfield & Tactical Grid Background */}
       <div
         className="fixed inset-0 pointer-events-none opacity-25"
         style={{
@@ -210,7 +208,6 @@ export default function Portfolio() {
         }}
       />
 
-      {/* Top Vanguard HUD Navigation */}
       <motion.header
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -219,7 +216,6 @@ export default function Portfolio() {
       >
         <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 group">
-            {/* Tricorn-inspired geometric emblem */}
             <span className="w-8 h-8 rounded-md border border-amber-400/50 bg-amber-400/10 flex items-center justify-center text-amber-300 font-mono text-xs font-bold group-hover:bg-amber-400 group-hover:text-slate-950 transition">
               MN
             </span>
@@ -246,7 +242,6 @@ export default function Portfolio() {
       </motion.header>
 
       <main className="relative z-10 max-w-6xl mx-auto px-6">
-        {/* HERO SECTION: Bio on Left + Interactive HTML Traveler & Ghost Orb on Right */}
         <section className="py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -294,7 +289,7 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="px-5 py-3 rounded-lg border border-slate-700 bg-slate-900/70 text-slate-200 font-semibold hover:border-sky-400/50 hover:text-white transition inline-flex items-center gap-2"
               >
-                <Github className="w-4 h-4" />
+                <Code2 className="w-4 h-4" />
                 GitHub
               </motion.a>
               <motion.a
@@ -305,20 +300,18 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="px-5 py-3 rounded-lg border border-slate-700 bg-slate-900/70 text-slate-200 font-semibold hover:border-sky-400/50 hover:text-white transition inline-flex items-center gap-2"
               >
-                <Linkedin className="w-4 h-4" />
+                <Briefcase className="w-4 h-4" />
                 LinkedIn
               </motion.a>
             </div>
           </motion.div>
 
-          {/* Destiny Traveler & Ghost Rendered in Interactive HTML/Code Art */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.15, ease: SMOOTH_EASE }}
             className="lg:col-span-5 flex flex-col items-center justify-center relative"
           >
-            {/* Outer Orbital Director Rings */}
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
@@ -330,33 +323,27 @@ export default function Portfolio() {
               className="absolute w-[295px] h-[295px] sm:w-[335px] sm:h-[335px] rounded-full border border-amber-400/20 pointer-events-none"
             />
 
-            {/* The Traveler Sphere Built of HTML Syntax */}
             <motion.div
               whileHover={{ scale: 1.04 }}
               transition={{ type: "spring", stiffness: 220, damping: 18 }}
               className="relative w-[275px] h-[275px] sm:w-[310px] sm:h-[310px] rounded-full overflow-hidden border border-sky-300/40 bg-gradient-to-b from-slate-900 via-[#0a1220] to-[#05070c] shadow-[0_0_70px_rgba(56,189,248,0.22)] flex flex-col items-center justify-center p-4 cursor-crosshair select-none group"
             >
-              {/* Atmospheric Glow */}
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(255,255,255,0.16),transparent_60%)] pointer-events-none" />
 
-              {/* HTML Code Lines Forming the Sphere */}
               <div className="font-mono text-[9px] sm:text-[10px] leading-[1.35] tracking-tight text-sky-300/80 group-hover:text-amber-300 transition-colors duration-500 text-center whitespace-pre">
                 {TRAVELER_CODE_LINES.map((line, idx) => (
                   <div key={idx}>{line}</div>
                 ))}
               </div>
 
-              {/* Traveler Bottom Energy Cradle */}
               <div className="absolute bottom-0 inset-x-0 h-14 bg-gradient-to-t from-sky-400/25 via-sky-500/5 to-transparent pointer-events-none" />
             </motion.div>
 
-            {/* Floating Ghost Companion Badge */}
             <motion.div
               animate={{ y: [-6, 6, -6] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="mt-5 px-4 py-2 rounded-xl border border-slate-800 bg-slate-900/90 backdrop-blur-md flex items-center gap-3 shadow-xl"
             >
-              {/* Mini Ghost Shell Icon */}
               <div className="w-6 h-6 rotate-45 border-2 border-amber-400 bg-slate-950 flex items-center justify-center">
                 <div className="-rotate-45 w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
               </div>
@@ -368,7 +355,6 @@ export default function Portfolio() {
           </motion.div>
         </section>
 
-        {/* FEATURED MISSIONS (Side-by-Side Phone Mockup + Clickable Dark Showcase Box) */}
         <section id="work" className="py-20 border-t border-slate-800/80">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -402,24 +388,8 @@ export default function Portfolio() {
                   transition={{ duration: 0.7, ease: SMOOTH_EASE }}
                   className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center"
                 >
-                  {/* Mobile Device Frame Preview (Alternates Left / Right) */}
                   <div
-                    className={`lg:col-span-4 flex justify-center ${
-                      isReversed ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <motion.div
-                      whileHover={{ y: -6, rotate: isReversed ? 1 : -1 }}
-                      transition={{ type: "spring", stiffness: 250, damping: 20 }}
-                      onClick={() => setSelectedProject(project)}
-                      className="w-[245px] rounded-[34px] border-[5px] border-slate-800 bg-[#090d16] p-3 shadow-[0_25px_60px_rgba(0,0,0,0.85)] cursor-pointer relative overflow-hidden group"
-                    >
-                      {/* Phone Speaker Notch */}
-                      <div className="w-20 h-3.5 bg-slate-950 rounded-full mx-auto mb-3 border border-slate-800/80" />
-
-                      {/* Phone Inner Screen */}
-                      <div
-                        className={`rounded-[22px] bg-gradient-to-b ${project.phonePreview.gradient} border border-white/10 p-4 h-[350px] flex flex-col justify-between relative overflow-hidden`}
+                    className={`lg:col-span-4 flex justify-center ${ isReversed ? "lg:order-2" : "lg:order-1" }`} > <motion.div whileHover={{ y: -6, rotate: isReversed ? 1 : -1 }} transition={{ type: "spring", stiffness: 250, damping: 20 }} onClick={() => setSelectedProject(project)} className="w-[245px] rounded-[34px] border-[5px] border-slate-800 bg-[#090d16] p-3 shadow-[0_25px_60px_rgba(0,0,0,0.85)] cursor-pointer relative overflow-hidden group" > <div className="w-20 h-3.5 bg-slate-950 rounded-full mx-auto mb-3 border border-slate-800/80" />  <div className={`rounded-[22px] bg-gradient-to-b ${project.phonePreview.gradient} border border-white/10 p-4 h-[350px] flex flex-col justify-between relative overflow-hidden`}
                       >
                         <div>
                           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-2">
@@ -434,49 +404,7 @@ export default function Portfolio() {
                           <span
                             className="inline-block mt-4 font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 rounded"
                             style={{
-                              backgroundColor: `${project.accent}20`,
-                              color: project.accent,
-                            }}
-                          >
-                            {project.phonePreview.tag}
-                          </span>
-
-                          <h4 className="mt-3 text-xl font-extrabold text-white leading-snug">
-                            {project.phonePreview.headline}
-                          </h4>
-                          <p className="mt-2 text-xs text-slate-300/80 leading-relaxed">
-                            {project.phonePreview.subtext}
-                          </p>
-                        </div>
-
-                        <div className="space-y-2.5">
-                          <div className="h-16 rounded-xl border border-white/10 bg-black/30 p-2.5 flex items-center justify-between">
-                            <div className="space-y-1.5">
-                              <div className="w-20 h-2 rounded bg-white/30" />
-                              <div className="w-14 h-2 rounded bg-white/15" />
-                            </div>
-                            <span
-                              className="w-7 h-7 rounded-full flex items-center justify-center text-slate-950 font-bold text-xs"
-                              style={{ backgroundColor: project.accent }}
-                            >
-                              ↗
-                            </span>
-                          </div>
-
-                          <div
-                            className="w-full py-2 rounded-full text-center font-mono text-[10px] font-bold tracking-wider text-slate-950"
-                            style={{ backgroundColor: project.accent }}
-                          >
-                            {project.phonePreview.cta}
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </div>
-
-                  {/* Clickable Dark Showcase Card (Matches Screenshot Style) */}
-                  <div
-                    className={`lg:col-span-8 ${
+                              backgroundColor: `${project.accent}20`, color: project.accent, }} > {project.phonePreview.tag} </span>  <h4 className="mt-3 text-xl font-extrabold text-white leading-snug"> {project.phonePreview.headline} </h4> <p className="mt-2 text-xs text-slate-300/80 leading-relaxed"> {project.phonePreview.subtext} </p> </div>  <div className="space-y-2.5"> <div className="h-16 rounded-xl border border-white/10 bg-black/30 p-2.5 flex items-center justify-between"> <div className="space-y-1.5"> <div className="w-20 h-2 rounded bg-white/30" /> <div className="w-14 h-2 rounded bg-white/15" /> </div> <span className="w-7 h-7 rounded-full flex items-center justify-center text-slate-950 font-bold text-xs" style={{ backgroundColor: project.accent }} > ↗ </span> </div>  <div className="w-full py-2 rounded-full text-center font-mono text-[10px] font-bold tracking-wider text-slate-950" style={{ backgroundColor: project.accent }} > {project.phonePreview.cta} </div> </div> </div> </motion.div> </div>  <div className={`lg:col-span-8 ${
                       isReversed ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
@@ -487,7 +415,6 @@ export default function Portfolio() {
                       onClick={() => setSelectedProject(project)}
                       className="group relative rounded-2xl border border-slate-800 hover:border-amber-400/60 bg-[#0d1017] p-8 sm:p-12 min-h-[340px] flex flex-col justify-end overflow-hidden cursor-pointer shadow-2xl transition-colors"
                     >
-                      {/* Angled Oversized Background Watermark Typography */}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none select-none absolute -top-4 right-2 sm:right-6 font-black text-4xl sm:text-6xl leading-none tracking-tighter uppercase text-white/[0.04] group-hover:text-white/[0.07] transition-all duration-500 max-w-[360px] text-right"
@@ -495,13 +422,11 @@ export default function Portfolio() {
                         {project.watermark}
                       </div>
 
-                      {/* Subtle Top-Right Interactive Prompt Badge */}
                       <div className="absolute top-6 right-6 px-3 py-1 rounded-full border border-slate-700/80 bg-slate-900/80 font-mono text-[11px] text-slate-300 group-hover:border-amber-400/60 group-hover:text-amber-300 transition flex items-center gap-1.5">
                         <Sparkles className="w-3 h-3" />
                         <span>Inspect Mission</span>
                       </div>
 
-                      {/* Project Telemetry Header */}
                       <div className="relative z-10">
                         <div className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase mb-3">
                           <span style={{ color: project.accent }} className="font-bold">
@@ -518,7 +443,6 @@ export default function Portfolio() {
                           {project.shortDesc}
                         </p>
 
-                        {/* Bullet-Separated Tech Row */}
                         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-400">
                           {project.tech.map((item, i) => (
                             <span key={item} className="inline-flex items-center gap-3">
@@ -528,7 +452,6 @@ export default function Portfolio() {
                           ))}
                         </div>
 
-                        {/* Action Links (Stop Propagation so direct external links open cleanly) */}
                         <div className="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-6 text-sm font-semibold">
                           <button
                             type="button"
@@ -556,7 +479,7 @@ export default function Portfolio() {
                             onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition"
                           >
-                            <Github className="w-4 h-4" />
+                            <Code2 className="w-4 h-4" />
                             GitHub <ArrowUpRight className="w-4 h-4" />
                           </a>
                         </div>
@@ -569,7 +492,6 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* TECH STACK / GUARDIAN ARSENAL */}
         <section id="arsenal" className="py-20 border-t border-slate-800/80">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -623,7 +545,6 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* CONTACT / TOWER COMMS */}
         <section id="contact" className="py-20 border-t border-slate-800/80">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -659,7 +580,7 @@ export default function Portfolio() {
                 rel="noreferrer"
                 className="px-6 py-3 rounded-lg border border-slate-700 bg-slate-900 text-slate-200 font-semibold hover:border-sky-400/50 transition inline-flex items-center gap-2"
               >
-                <Linkedin className="w-4 h-4" />
+                <Briefcase className="w-4 h-4" />
                 Message on LinkedIn
               </motion.a>
             </div>
@@ -671,7 +592,6 @@ export default function Portfolio() {
         © 2026 MIGUEL NAVARRETE // BUILT WITH NEXT.JS, TAILWIND CSS & FRAMER MOTION
       </footer>
 
-      {/* INTERACTIVE MISSION CASE STUDY MODAL (Opens when clicking any dark project box) */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -689,7 +609,6 @@ export default function Portfolio() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-2xl rounded-2xl border border-amber-400/40 bg-[#0b0f19] p-6 sm:p-8 shadow-[0_0_80px_rgba(0,0,0,0.9)] relative max-h-[90vh] overflow-y-auto"
             >
-              {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close case study"
@@ -698,7 +617,6 @@ export default function Portfolio() {
                 <X className="w-4 h-4" />
               </button>
 
-              {/* Header */}
               <div className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase mb-2">
                 <span style={{ color: selectedProject.accent }} className="font-bold">
                   MISSION {selectedProject.index}
@@ -710,7 +628,6 @@ export default function Portfolio() {
                 {selectedProject.title}
               </h3>
 
-              {/* Telemetry Metrics Bar */}
               <div className="mt-6 grid grid-cols-3 gap-3">
                 {selectedProject.caseStudy.metrics.map((metric) => (
                   <div
@@ -727,7 +644,6 @@ export default function Portfolio() {
                 ))}
               </div>
 
-              {/* Mission Objective */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs uppercase tracking-widest text-amber-300 flex items-center gap-2">
                   <Terminal className="w-3.5 h-3.5" /> Mission Objective
@@ -737,7 +653,6 @@ export default function Portfolio() {
                 </p>
               </div>
 
-              {/* Engineering Highlights */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs uppercase tracking-widest text-sky-300 flex items-center gap-2">
                   <Cpu className="w-3.5 h-3.5" /> Engineering & Architecture
@@ -752,7 +667,6 @@ export default function Portfolio() {
                 </ul>
               </div>
 
-              {/* Tech Stack Tags */}
               <div className="mt-6">
                 <h4 className="font-mono text-xs uppercase tracking-widest text-slate-400 flex items-center gap-2 mb-2.5">
                   <Layers className="w-3.5 h-3.5" /> Loadout Stack
@@ -769,7 +683,6 @@ export default function Portfolio() {
                 </div>
               </div>
 
-              {/* Launch Actions */}
               <div className="mt-8 pt-5 border-t border-slate-800 flex flex-wrap gap-3">
                 <a
                   href={selectedProject.liveUrl}
@@ -786,7 +699,7 @@ export default function Portfolio() {
                   rel="noreferrer"
                   className="px-5 py-2.5 rounded-lg border border-slate-700 bg-slate-900 text-white font-semibold text-sm hover:border-sky-400 transition inline-flex items-center gap-2"
                 >
-                  <Github className="w-4 h-4" />
+                  <Code2 className="w-4 h-4" />
                   View Source Code
                 </a>
               </div>
