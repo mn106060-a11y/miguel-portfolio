@@ -10,7 +10,6 @@ import {
   Check,
   X,
   Terminal,
-  Sparkles,
   Layers,
   Cpu,
   ExternalLink,
@@ -23,7 +22,6 @@ interface Project {
   index: string;
   category: string;
   title: string;
-  backdropTitle: string;
   shortDesc: string;
   tech: string[];
   liveUrl: string;
@@ -41,6 +39,7 @@ interface Project {
     navItems: string[];
     heroTag: string;
     heroHeadline: string;
+    heroSub: string;
     cards: { title: string; meta: string; color: string }[];
   };
   caseStudy: {
@@ -56,7 +55,6 @@ const PROJECTS: Project[] = [
     index: "01",
     category: "AI DIAGNOSTICS // NEURAL VISION",
     title: "Skinstric AI — Real-Time Skin Analysis",
-    backdropTitle: "REAL-TIME FACIAL TELEMETRY",
     shortDesc:
       "AI-powered skincare diagnostics platform featuring live webcam capture, Base64 image encoding, interactive demographic telemetry, and Framer Motion transitions.",
     tech: ["Next.js", "Tailwind CSS", "Framer Motion", "REST APIs"],
@@ -75,6 +73,7 @@ const PROJECTS: Project[] = [
       navItems: ["SKINSTRIC", "INTRO", "ANALYSIS", "DEMOGRAPHICS"],
       heroTag: "A.I. SKIN DIAGNOSTICS",
       heroHeadline: "Sophisticated skincare.",
+      heroSub: "Live camera capture & real-time demographic breakdown.",
       cards: [
         { title: "Age Prediction", meta: "20–29 • 94% CONF", color: "#38bdf8" },
         { title: "Gender Metric", meta: "MALE • 98% CONF", color: "#0ea5e9" },
@@ -102,7 +101,6 @@ const PROJECTS: Project[] = [
     index: "02",
     category: "FULL-STACK // AUDIO & KNOWLEDGE VAULT",
     title: "Summarist — Digital Book & Audio Library",
-    backdropTitle: "GAIN MORE KNOWLEDGE IN LESS TIME",
     shortDesc:
       "Full-stack subscription platform with Firebase Authentication, Firestore user persistence, Redux global state management, and a custom interactive audio player.",
     tech: ["Next.js", "Redux", "Firebase", "TypeScript"],
@@ -120,7 +118,8 @@ const PROJECTS: Project[] = [
     backdropPreview: {
       navItems: ["SUMMARIST", "FOR YOU", "MY LIBRARY", "SETTINGS"],
       heroTag: "SELECTED JUST FOR YOU",
-      heroHeadline: "Atomic Habits • 15 min Audio",
+      heroHeadline: "Gain more knowledge in less time.",
+      heroSub: "Curated non-fiction audio & text summaries with synced bookmarks.",
       cards: [
         { title: "The Lean Startup", meta: "ERIC RIES • 14 MIN", color: "#f5c542" },
         { title: "Deep Work", meta: "CAL NEWPORT • 16 MIN", color: "#eab308" },
@@ -148,7 +147,6 @@ const PROJECTS: Project[] = [
     index: "03",
     category: "WEB3 INTERFACE // DYNAMIC MARKETPLACE",
     title: "Ultraverse NFT Marketplace",
-    backdropTitle: "EXPLORE COLLECT SELL DIGITAL ASSETS",
     shortDesc:
       "Interactive digital asset marketplace built with dynamic API routing, live countdown timers, author profiles, skeleton loading states, and scroll-triggered reveals.",
     tech: ["React", "JavaScript (ES6+)", "Axios", "CSS3"],
@@ -166,7 +164,8 @@ const PROJECTS: Project[] = [
     backdropPreview: {
       navItems: ["ULTRAVERSE", "EXPLORE", "COLLECTIONS", "AUTHORS"],
       heroTag: "HOT COLLECTIONS // LIVE",
-      heroHeadline: "Digital Art & Rare Collectibles",
+      heroHeadline: "Create, sell or collect digital items.",
+      heroSub: "Live countdown auctions, creator profiles & dynamic routing.",
       cards: [
         { title: "Pinky Ocean #402", meta: "3.08 ETH • 04H 19M", color: "#a78bfa" },
         { title: "Deep Sea Phantasy", meta: "1.45 ETH • 02H 51M", color: "#8b5cf6" },
@@ -208,9 +207,6 @@ const SKILLS = [
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
-/**
- * LEMMiNO "Shouting at Stars" Inspired Interactive Spiral Galaxy & Pulsar Map
- */
 function GalacticPulsarCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [reverseTime, setReverseTime] = useState(false);
@@ -229,85 +225,200 @@ function GalacticPulsarCanvas() {
     let animationFrameId: number;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = 460;
-    const height = 400;
+    const height = 430;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
 
-    // Generate 1,100 spiral galaxy star particles across 4 logarithmic arms
     const stars: {
       radius: number;
       baseAngle: number;
       speed: number;
       size: number;
       alpha: number;
-      hue: number;
+      color: string;
     }[] = [];
 
-    const numStars = 1100;
-    const arms = 4;
-    for (let i = 0; i < numStars; i++) {
-      const armIndex = i % arms;
-      const distRatio = Math.pow(Math.random(), 0.72);
-      const radius = 12 + distRatio * 175;
-      const armOffset = (armIndex / arms) * Math.PI * 2;
-      const spiralTwist = distRatio * 3.4;
-      const scatter = (Math.random() - 0.5) * (0.45 + distRatio * 0.55);
+    const maxR = 178;
+    const totalStars = 3400;
+
+    for (let i = 0; i < totalStars; i++) {
+      const isSpiralArm = i < 2300;
+      const distRatio = Math.pow(Math.random(), 0.65);
+      const radius = 8 + distRatio * maxR;
+
+      let angle: number;
+      if (isSpiralArm) {
+        const arm = i % 2;
+        const tightTurns = distRatio * Math.PI * 5.2;
+        const armSpread = (Math.random() - 0.5) * 0.95;
+        angle = arm * Math.PI + tightTurns + armSpread;
+      } else {
+        angle = Math.random() * Math.PI * 2;
+      }
+
+      const palette = [
+        "rgba(29, 78, 216,",
+        "rgba(37, 99, 235,",
+        "rgba(56, 189, 248,",
+        "rgba(96, 165, 250,",
+        "rgba(147, 197, 253,",
+      ];
+      const color =
+        distRatio < 0.25
+          ? palette[4]
+          : palette[Math.floor(Math.random() * palette.length)];
+
       stars.push({
         radius,
-        baseAngle: armOffset + spiralTwist + scatter,
-        speed: 0.0022 + (1 - distRatio) * 0.0028,
-        size: Math.random() < 0.14 ? 2.1 : 1.15,
-        alpha: 0.25 + Math.random() * 0.7,
-        hue: Math.random() < 0.75 ? 205 : 192, // Deep LEMMiNO cobalt & cyan blues
+        baseAngle: angle,
+        speed: 0.0028 + (1 - distRatio) * 0.0025,
+        size: distRatio < 0.22 ? 1.5 : Math.random() < 0.12 ? 1.8 : 1.05,
+        alpha: 0.22 + Math.random() * 0.68,
+        color,
       });
     }
 
-    // Pioneer/Voyager Pulsar Vector Map rays (relative to origin)
     const pulsarRays = [
-      { angle: -0.62, length: 138, label: "" },
-      { angle: -2.42, length: 58, label: "" },
-      { angle: 2.35, length: 64, label: "" },
-      { angle: 1.48, length: 78, label: "" },
-      { angle: 0.04, length: 92, label: "PULSAR" },
-      { angle: -0.18, length: 52, label: "" },
+      { angle: -0.68, length: 132, label: "" },
+      { angle: -2.38, length: 54, label: "" },
+      { angle: 2.32, length: 62, label: "" },
+      { angle: 1.46, length: 76, label: "" },
+      { angle: 0.03, length: 92, label: "PULSAR" },
+      { angle: -0.22, length: 48, label: "" },
     ];
 
     let simYear = 3146;
-    let sunAngle = 2.65;
-    let mapAngle = 2.65;
+    let sunAngle = 2.75;
+    let mapAngle = 2.75;
 
-    const cx = width * 0.55;
-    const cy = height * 0.48;
-    const tilt = 0.54; // Isometric galaxy tilt
+    const cx = width * 0.52;
+    const cy = height * 0.49;
+    const tilt = 0.88;
 
     const render = () => {
       const dir = reverseRef.current ? -1 : 1;
-      simYear += dir * 18420;
+      simYear += dir * 24650;
       if (simYear < 3146) simYear = 3146;
 
-      // Clear background with deep cosmic indigo-black
-      ctx.fillStyle = "#060812";
+      const bgGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 260);
+      bgGrad.addColorStop(0, "#0b1128");
+      bgGrad.addColorStop(0.65, "#070918");
+      bgGrad.addColorStop(1, "#05060f");
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Galactic core ambient glow
-      const coreGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 155);
-      coreGlow.addColorStop(0, "rgba(56, 189, 248, 0.34)");
-      coreGlow.addColorStop(0.35, "rgba(29, 78, 216, 0.16)");
-      coreGlow.addColorStop(1, "rgba(6, 8, 18, 0)");
-      ctx.fillStyle = coreGlow;
+      const outerHalo = ctx.createRadialGradient(cx, cy, 40, cx, cy, maxR + 12);
+      outerHalo.addColorStop(0, "rgba(37, 99, 235, 0.22)");
+      outerHalo.addColorStop(0.7, "rgba(29, 78, 216, 0.08)");
+      outerHalo.addColorStop(1, "rgba(5, 6, 15, 0)");
+      ctx.fillStyle = outerHalo;
       ctx.beginPath();
-      ctx.arc(cx, cy, 155, 0, Math.PI * 2);
+      ctx.arc(cx, cy, maxR + 12, 0, Math.PI * 2);
       ctx.fill();
 
-      // Draw spiral galaxy particles
+      const coreGlow = ctx.createRadialGradient(cx, cy, 2, cx, cy, 48);
+      coreGlow.addColorStop(0, "rgba(125, 211, 252, 0.65)");
+      coreGlow.addColorStop(0.45, "rgba(37, 99, 235, 0.35)");
+      coreGlow.addColorStop(1, "rgba(37, 99, 235, 0)");
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+      ctx.fill();
+
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.baseAngle += s.speed * dir;
         const x = cx + Math.cos(s.baseAngle) * s.radius;
         const y = cy + Math.sin(s.baseAngle) * s.radius * tilt;
 
-        ctx.fillStyle = `hsla(${s.hue}, 92%, 64%, ${s.alpha})`; ctx.beginPath(); ctx.arc(x, y, s.size, 0, Math.PI * 2); ctx.fill(); }  // Orbit the Sun & nearby bright stars around the galactic center sunAngle += 0.0031 * dir; // Map reference origin drifts slightly over millions of years just like LEMMiNO's simulation mapAngle += 0.0022 * dir;  const sunOrbitR = 96; const sunX = cx + Math.cos(sunAngle) * sunOrbitR; const sunY = cy + Math.sin(sunAngle) * sunOrbitR * tilt;  const mapX = cx + Math.cos(mapAngle) * sunOrbitR; const mapY = cy + Math.sin(mapAngle) * sunOrbitR * tilt;  // Draw nearby bright stellar cluster around SUN const companions = [ { dx: -14, dy: 9, r: 2.2 }, { dx: 18, dy: -7, r: 2.0 }, { dx: 11, dy: 14, r: 1.8 }, { dx: -22, dy: -11, r: 1.7 }, ]; companions.forEach((c) => { ctx.fillStyle = "rgba(224, 242, 254, 0.85)"; ctx.beginPath(); ctx.arc(sunX + c.dx, sunY + c.dy, c.r, 0, Math.PI * 2); ctx.fill(); });  // Draw Pioneer/Voyager Pulsar Triangulation Lines ctx.save(); ctx.strokeStyle = "rgba(94, 234, 212, 0.78)"; ctx.lineWidth = 1.15;  pulsarRays.forEach((ray) => { const endX = mapX + Math.cos(ray.angle) * ray.length; const endY = mapY + Math.sin(ray.angle) * ray.length * 0.78;  ctx.beginPath(); ctx.moveTo(mapX, mapY); ctx.lineTo(endX, endY); ctx.stroke();  // Pulsar endpoint ring ctx.fillStyle = "#060812"; ctx.beginPath(); ctx.arc(endX, endY, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();  if (ray.label) { ctx.fillStyle = "rgba(226, 232, 240, 0.9)"; ctx.font = "600 9px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.fillText(ray.label, endX - 16, endY + 13); } }); ctx.restore();  // Draw glowing SUN beacon const sunHalo = ctx.createRadialGradient(sunX, sunY, 1, sunX, sunY, 16); sunHalo.addColorStop(0, "rgba(255, 255, 255, 1)"); sunHalo.addColorStop(0.4, "rgba(125, 211, 252, 0.65)"); sunHalo.addColorStop(1, "rgba(56, 189, 248, 0)"); ctx.fillStyle = sunHalo; ctx.beginPath(); ctx.arc(sunX, sunY, 16, 0, Math.PI * 2); ctx.fill();  ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(sunX, sunY, 3.4, 0, Math.PI * 2); ctx.fill();  // "SUN" HUD Label ctx.fillStyle = "#ffffff"; ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.fillText("SUN", sunX - 10, sunY - 10);  // Top-Left "YEAR" Telemetry Counter (LEMMiNO style) ctx.fillStyle = "rgba(241, 245, 249, 0.92)"; ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.fillText(`YEAR  ${Math.floor(simYear)}`, 18, 26);
+        ctx.fillStyle = `${s.color}${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(x, y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      sunAngle += 0.0036 * dir;
+      mapAngle += 0.0025 * dir;
+
+      const sunOrbitR = 92;
+      const sunX = cx + Math.cos(sunAngle) * sunOrbitR;
+      const sunY = cy + Math.sin(sunAngle) * sunOrbitR * tilt;
+
+      const mapX = cx + Math.cos(mapAngle) * sunOrbitR;
+      const mapY = cy + Math.sin(mapAngle) * sunOrbitR * tilt;
+
+      const companions = [
+        { dx: -16, dy: 11, r: 2.4 },
+        { dx: 19, dy: -8, r: 2.2 },
+        { dx: 12, dy: 16, r: 2.0 },
+        { dx: -24, dy: -12, r: 1.9 },
+      ];
+      companions.forEach((c) => {
+        const glow = ctx.createRadialGradient(
+          sunX + c.dx,
+          sunY + c.dy,
+          0.5,
+          sunX + c.dx,
+          sunY + c.dy,
+          7
+        );
+        glow.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+        glow.addColorStop(1, "rgba(147, 197, 253, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sunX + c.dx, sunY + c.dy, 7, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(94, 234, 212, 0.85)";
+      ctx.lineWidth = 1.2;
+
+      pulsarRays.forEach((ray) => {
+        const endX = mapX + Math.cos(ray.angle) * ray.length;
+        const endY = mapY + Math.sin(ray.angle) * ray.length * tilt;
+
+        ctx.beginPath();
+        ctx.moveTo(mapX, mapY);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#060812";
+        ctx.beginPath();
+        ctx.arc(endX, endY, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (ray.label) {
+          ctx.fillStyle = "rgba(241, 245, 249, 0.92)";
+          ctx.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.fillText(ray.label, endX - 16, endY + 13);
+        }
+      });
+      ctx.restore();
+
+      const sunHalo = ctx.createRadialGradient(sunX, sunY, 1, sunX, sunY, 18);
+      sunHalo.addColorStop(0, "rgba(255, 255, 255, 1)");
+      sunHalo.addColorStop(0.35, "rgba(186, 230, 253, 0.75)");
+      sunHalo.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = sunHalo;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText("SUN", sunX - 10, sunY - 11);
+
+      ctx.fillStyle = "rgba(248, 250, 252, 0.94)";
+      ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(`YEAR  ${Math.floor(simYear)}`, 18, 26);
 
       animationFrameId = requestAnimationFrame(render);
     };
@@ -317,37 +428,30 @@ function GalacticPulsarCanvas() {
   }, []);
 
   return (
-    <div className="relative rounded-2xl border border-sky-400/25 bg-[#060812] p-2 shadow-[0_0_70px_rgba(37,99,235,0.22)] overflow-hidden">
+    <div className="relative rounded-2xl border border-sky-400/25 bg-[#05060f] p-2 shadow-[0_0_80px_rgba(37,99,235,0.25)] overflow-hidden">
       <canvas
         ref={canvasRef}
         className="w-full max-w-[460px] h-auto rounded-xl block"
       />
 
-      {/* Interactive Time-Direction Control (Matches Fast-Forward / Rewind HUD in Video) */}
       <button
         type="button"
         onClick={() => setReverseTime((prev) => !prev)}
-        title="Toggle Galactic Orbit Direction"
-        className="absolute top-4 right-4 px-2.5 py-1.5 rounded-lg border border-sky-400/30 bg-slate-950/80 text-sky-300 hover:border-amber-400 hover:text-amber-300 font-mono text-[10px] inline-flex items-center gap-1.5 backdrop-blur-md transition cursor-pointer"
+        title="Reverse or Advance Galactic Time"
+        className="absolute top-4 right-4 px-2.5 py-1.5 rounded-lg border border-sky-400/30 bg-slate-950/80 text-white hover:border-amber-400 hover:text-amber-300 font-mono text-[10px] inline-flex items-center gap-1.5 backdrop-blur-md transition cursor-pointer"
       >
         {reverseTime ? (
           <>
             <Rewind className="w-3.5 h-3.5" />
-            <span>REWIND</span>
+            <span>{"<<"}</span>
           </>
         ) : (
           <>
             <FastForward className="w-3.5 h-3.5" />
-            <span>ORBIT</span>
+            <span>{">>"}</span>
           </>
         )}
       </button>
-
-      {/* Bottom Telemetry Caption */}
-      <div className="px-3 py-2 flex items-center justify-between font-mono text-[10px] text-slate-400 border-t border-slate-800/70">
-        <span className="text-sky-300">PIONEER PULSAR MAP // MILKY WAY</span>
-        <span>SOLAR APEX DRIFT</span>
-      </div>
     </div>
   );
 }
@@ -368,7 +472,6 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen bg-[#06080d] text-slate-100 selection:bg-amber-400/30 selection:text-amber-200 overflow-x-hidden">
-      {/* Subtle Cosmic Grid Background */}
       <div
         className="fixed inset-0 pointer-events-none opacity-25"
         style={{
@@ -378,7 +481,6 @@ export default function Portfolio() {
         }}
       />
 
-      {/* Top HUD Navigation */}
       <motion.header
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -413,7 +515,6 @@ export default function Portfolio() {
       </motion.header>
 
       <main className="relative z-10 max-w-6xl mx-auto px-6">
-        {/* HERO SECTION: Bio on Left + LEMMiNO Spiral Galaxy Pulsar Map on Right */}
         <section className="py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -478,7 +579,6 @@ export default function Portfolio() {
             </div>
           </motion.div>
 
-          {/* Right Side: Live Spiral Galaxy & Pulsar Triangulation Animation */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -489,7 +589,6 @@ export default function Portfolio() {
           </motion.div>
         </section>
 
-        {/* FEATURED PROJECTS (Hover-Reveal Dark Showcase Boxes + Mobile Mockups) */}
         <section id="work" className="py-20 border-t border-slate-800/80">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -507,7 +606,7 @@ export default function Portfolio() {
               </h2>
             </div>
             <p className="text-sm text-slate-400 font-mono">
-              [ HOVER OR CLICK ANY DARK CARD TO INSPECT ]
+              [ HOVER OVER ANY DARK BOX FOR DETAILS • CLICK FOR CASE STUDY ]
             </p>
           </motion.div>
 
@@ -523,9 +622,21 @@ export default function Portfolio() {
                   transition={{ duration: 0.7, ease: SMOOTH_EASE }}
                   className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center"
                 >
-                  {/* Mobile Device Mockup (Alternates Left / Right) */}
                   <div
-                    className={`lg:col-span-4 flex justify-center ${ isReversed ? "lg:order-2" : "lg:order-1" }`} > <motion.div whileHover={{ y: -6, rotate: isReversed ? 1 : -1 }} transition={{ type: "spring", stiffness: 250, damping: 20 }} onClick={() => setSelectedProject(project)} className="w-[245px] rounded-[34px] border-[5px] border-slate-800 bg-[#090d16] p-3 shadow-[0_25px_60px_rgba(0,0,0,0.85)] cursor-pointer relative overflow-hidden" > <div className="w-20 h-3.5 bg-slate-950 rounded-full mx-auto mb-3 border border-slate-800/80" />  <div className={`rounded-[22px] bg-gradient-to-b ${project.phonePreview.gradient} border border-white/10 p-4 h-[350px] flex flex-col justify-between relative overflow-hidden`}
+                    className={`lg:col-span-4 flex justify-center ${
+                      isReversed ? "lg:order-2" : "lg:order-1"
+                    }`}
+                  >
+                    <motion.div
+                      whileHover={{ y: -6, rotate: isReversed ? 1 : -1 }}
+                      transition={{ type: "spring", stiffness: 250, damping: 20 }}
+                      onClick={() => setSelectedProject(project)}
+                      className="w-[245px] rounded-[34px] border-[5px] border-slate-800 bg-[#090d16] p-3 shadow-[0_25px_60px_rgba(0,0,0,0.85)] cursor-pointer relative overflow-hidden"
+                    >
+                      <div className="w-20 h-3.5 bg-slate-950 rounded-full mx-auto mb-3 border border-slate-800/80" />
+
+                      <div
+                        className={`rounded-[22px] bg-gradient-to-b ${project.phonePreview.gradient} border border-white/10 p-4 h-[350px] flex flex-col justify-between relative overflow-hidden`}
                       >
                         <div>
                           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-2">
@@ -540,71 +651,110 @@ export default function Portfolio() {
                           <span
                             className="inline-block mt-4 font-mono text-[9px] tracking-widest uppercase px-2 py-0.5 rounded"
                             style={{
-                              backgroundColor: `${project.accent}20`, color: project.accent, }} > {project.phonePreview.tag} </span>  <h4 className="mt-3 text-xl font-extrabold text-white leading-snug"> {project.phonePreview.headline} </h4> <p className="mt-2 text-xs text-slate-300/80 leading-relaxed"> {project.phonePreview.subtext} </p> </div>  <div className="space-y-2.5"> <div className="h-16 rounded-xl border border-white/10 bg-black/30 p-2.5 flex items-center justify-between"> <div className="space-y-1.5"> <div className="w-20 h-2 rounded bg-white/30" /> <div className="w-14 h-2 rounded bg-white/15" /> </div> <span className="w-7 h-7 rounded-full flex items-center justify-center text-slate-950 font-bold text-xs" style={{ backgroundColor: project.accent }} > ↗ </span> </div>  <div className="w-full py-2 rounded-full text-center font-mono text-[10px] font-bold tracking-wider text-slate-950" style={{ backgroundColor: project.accent }} > {project.phonePreview.cta} </div> </div> </div> </motion.div> </div>  {/* Dark Showcase Card with Hover-Reveal Backdrop & Smooth Info Slide-Up */} <div className={`lg:col-span-8 ${
+                              backgroundColor: `${project.accent}20`,
+                              color: project.accent,
+                            }}
+                          >
+                            {project.phonePreview.tag}
+                          </span>
+
+                          <h4 className="mt-3 text-xl font-extrabold text-white leading-snug">
+                            {project.phonePreview.headline}
+                          </h4>
+                          <p className="mt-2 text-xs text-slate-300/80 leading-relaxed">
+                            {project.phonePreview.subtext}
+                          </p>
+                        </div>
+
+                        <div className="space-y-2.5">
+                          <div className="h-16 rounded-xl border border-white/10 bg-black/30 p-2.5 flex items-center justify-between">
+                            <div className="space-y-1.5">
+                              <div className="w-20 h-2 rounded bg-white/30" />
+                              <div className="w-14 h-2 rounded bg-white/15" />
+                            </div>
+                            <span
+                              className="w-7 h-7 rounded-full flex items-center justify-center text-slate-950 font-bold text-xs"
+                              style={{ backgroundColor: project.accent }}
+                            >
+                              ↗
+                            </span>
+                          </div>
+
+                          <div
+                            className="w-full py-2 rounded-full text-center font-mono text-[10px] font-bold tracking-wider text-slate-950"
+                            style={{ backgroundColor: project.accent }}
+                          >
+                            {project.phonePreview.cta}
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </div>
+
+                  <div
+                    className={`lg:col-span-8 ${
                       isReversed ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
                     <motion.div
-                      whileHover={{ y: -6 }}
-                      whileTap={{ scale: 0.995 }}
+                      whileHover={{ y: -4 }}
                       transition={{ type: "spring", stiffness: 260, damping: 22 }}
                       onClick={() => setSelectedProject(project)}
-                      className="group relative rounded-2xl border border-slate-800 hover:border-amber-400/60 bg-[#0b0e15] p-8 sm:p-11 min-h-[370px] flex flex-col justify-end overflow-hidden cursor-pointer shadow-2xl transition-colors duration-500"
+                      className="group relative rounded-2xl border border-slate-800 hover:border-amber-400/60 bg-[#0b0e15] h-[385px] overflow-hidden cursor-pointer shadow-2xl transition-colors duration-500"
                     >
-                      {/* Animated App UI Backdrop Layer (Zooms & Brightens on Hover) */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none select-none absolute inset-0 p-6 sm:p-8 flex flex-col justify-between opacity-25 scale-100 group-hover:opacity-60 group-hover:scale-[1.04] transition-all duration-700 ease-out"
-                      >
-                        {/* Mock Browser Top Bar */}
+                      <div className="absolute inset-0 p-7 sm:p-9 flex flex-col justify-between bg-gradient-to-br from-[#101624] via-[#0b0f19] to-[#080a10] scale-100 group-hover:scale-105 transition-transform duration-700 ease-out">
                         <div>
-                          <div className="flex items-center justify-between border-b border-white/10 pb-3 text-[10px] font-mono text-slate-300">
-                            <div className="flex items-center gap-4">
+                          <div className="flex items-center justify-between border-b border-white/10 pb-3.5 text-xs font-mono text-slate-300">
+                            <div className="flex items-center gap-5">
                               {project.backdropPreview.navItems.map((nav, i) => (
                                 <span
                                   key={nav}
-                                  className={i === 0 ? "font-bold text-white" : "text-slate-400"}
+                                  className={
+                                    i === 0 ? "font-bold text-white" : "text-slate-400"
+                                  }
                                 >
                                   {nav}
                                 </span>
                               ))}
                             </div>
                             <span
-                              className="px-2 py-0.5 rounded text-[9px] font-bold text-slate-950"
+                              className="px-2.5 py-0.5 rounded text-[10px] font-bold text-slate-950"
                               style={{ backgroundColor: project.accent }}
                             >
-                              LIVE APP
+                              {project.index} // PREVIEW
                             </span>
                           </div>
 
-                          <div className="mt-4">
+                          <div className="mt-6">
                             <div
-                              className="font-mono text-[10px] tracking-widest uppercase"
+                              className="font-mono text-xs tracking-widest uppercase"
                               style={{ color: project.accent }}
                             >
                               {project.backdropPreview.heroTag}
                             </div>
-                            <div className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-white/70">
+                            <div className="mt-1.5 text-3xl sm:text-4xl font-black tracking-tight text-white">
                               {project.backdropPreview.heroHeadline}
                             </div>
+                            <p className="mt-1.5 text-sm text-slate-400">
+                              {project.backdropPreview.heroSub}
+                            </p>
                           </div>
                         </div>
 
-                        {/* Bottom Mini Feature Cards Row (Matches Screenshot Thumbnail Strip) */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                           {project.backdropPreview.cards.map((card) => (
                             <div
                               key={card.title}
-                              className="rounded-lg border border-white/10 bg-slate-900/90 p-3 backdrop-blur-sm"
+                              className="rounded-xl border border-white/10 bg-slate-900/90 p-3.5 shadow-lg"
                             >
                               <div
-                                className="w-6 h-1 rounded-full mb-2"
+                                className="w-7 h-1 rounded-full mb-2.5"
                                 style={{ backgroundColor: card.color }}
                               />
                               <div className="text-xs font-bold text-white truncate">
                                 {card.title}
                               </div>
-                              <div className="mt-0.5 font-mono text-[9px] text-slate-400 truncate">
+                              <div className="mt-1 font-mono text-[10px] text-slate-400 truncate">
                                 {card.meta}
                               </div>
                             </div>
@@ -612,29 +762,16 @@ export default function Portfolio() {
                         </div>
                       </div>
 
-                      {/* Dark Gradient Scrim Over Backdrop (Softens slightly on Hover so UI shines through) */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090c13] via-[#090c13]/90 to-[#090c13]/55 group-hover:via-[#090c13]/82 group-hover:to-[#090c13]/35 transition-all duration-500"
-                      />
-
-                      {/* Top-Right Hover Status Pill */}
-                      <div className="absolute top-6 right-6 z-20 px-3 py-1 rounded-full border border-slate-700/80 bg-slate-950/85 font-mono text-[11px] text-slate-300 group-hover:border-amber-400/70 group-hover:text-amber-300 transition flex items-center gap-1.5">
-                        <Sparkles className="w-3 h-3" />
-                        <span>Case Study</span>
-                      </div>
-
-                      {/* Foreground Project Info (Glides Up Smoothly on Hover) */}
-                      <div className="relative z-10 transform translate-y-1 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                      <div className="absolute inset-0 bg-[#080b12]/90 backdrop-blur-md p-8 sm:p-11 flex flex-col justify-end opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out">
                         <div className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase mb-2.5">
                           <span style={{ color: project.accent }} className="font-bold">
                             {project.index}
                           </span>
-                          <span className="text-slate-400">|</span>
+                          <span className="text-slate-500">|</span>
                           <span className="text-slate-300">{project.category}</span>
                         </div>
 
-                        <h3 className="text-2xl sm:text-4xl font-extrabold text-white group-hover:text-amber-300 transition-colors duration-300">
+                        <h3 className="text-2xl sm:text-4xl font-extrabold text-white">
                           {project.title}
                         </h3>
 
@@ -642,7 +779,6 @@ export default function Portfolio() {
                           {project.shortDesc}
                         </p>
 
-                        {/* Tech Bullets */}
                         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-400">
                           {project.tech.map((item, i) => (
                             <span key={item} className="inline-flex items-center gap-3">
@@ -652,8 +788,7 @@ export default function Portfolio() {
                           ))}
                         </div>
 
-                        {/* Action Links */}
-                        <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-6 text-sm font-semibold">
+                        <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-6 text-sm font-semibold">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -693,7 +828,6 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* TECH STACK */}
         <section id="arsenal" className="py-20 border-t border-slate-800/80">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -747,7 +881,6 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* CONTACT */}
         <section id="contact" className="py-20 border-t border-slate-800/80">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -795,7 +928,6 @@ export default function Portfolio() {
         © 2026 MIGUEL NAVARRETE // BUILT WITH NEXT.JS, TAILWIND CSS & FRAMER MOTION
       </footer>
 
-      {/* INTERACTIVE CASE STUDY MODAL */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
